@@ -1,0 +1,68 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  pointer-events: none;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(32, 33, 36, 0.4);
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity var(--t-sheet) ease;
+}
+.light {
+  background: rgba(32, 33, 36, 0.12);
+}
+.on {
+  opacity: 1;
+}
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 40px rgba(16, 24, 40, 0.18);
+  transform: translateY(100%);
+  transition: transform var(--t-sheet) cubic-bezier(0.32, 0.72, 0, 1);
+  padding-bottom: var(--safe-bottom);
+  pointer-events: auto;
+}
+.open {
+  transform: translateY(0);
+}
+.grabber {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 6px;
+  touch-action: none;
+  cursor: grab;
+}
+.grabber span {
+  width: 38px;
+  height: 4px;
+  border-radius: 4px;
+  background: #d5d8df;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 8px 20px;
+}
+.head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding-bottom: 12px;
+}

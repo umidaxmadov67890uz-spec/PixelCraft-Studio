@@ -1,0 +1,169 @@
+.app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden;
+}
+.header {
+  position: relative;
+  z-index: 30;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(56px + var(--safe-top));
+  padding: var(--safe-top) 10px 0;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+.nameInput {
+  width: 100% !important;
+  height: 26px !important;
+  padding: 0 4px !important;
+  font-size: 14px !important;
+}
+.title > span {
+  padding-left: 4px;
+  font-size: 11px;
+}
+.exportBtn {
+  height: 34px;
+  padding: 0 12px;
+}
+
+.canvasArea {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.canvasArea > :first-child {
+  flex: 1;
+}
+
+.toolbar {
+  position: absolute;
+  z-index: 25;
+  left: 50%;
+  bottom: calc(12px + var(--safe-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 68px;
+  padding: 0 8px;
+  width: min(calc(100% - 20px), 440px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+}
+.tool {
+  flex: 1;
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 15px;
+  color: var(--icon);
+  font-size: 10.5px;
+  font-weight: 500;
+  transition: background var(--t-hover) ease, color var(--t-hover) ease;
+}
+.tool:active {
+  background: var(--btn-active);
+}
+.active {
+  background: var(--btn-active);
+  color: var(--primary);
+}
+
+.context {
+  position: absolute;
+  z-index: 24;
+  left: 50%;
+  bottom: calc(92px + var(--safe-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: rise var(--t-panel) ease;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.pill,
+.pillIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.pill {
+  padding: 0 16px;
+}
+.pill svg {
+  color: var(--primary);
+}
+.pillIcon {
+  width: 40px;
+  color: var(--icon);
+}
+.danger {
+  color: var(--danger);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 4px 16px 12px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 78px;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--icon);
+  font-size: 12px;
+  font-weight: 500;
+  transition: background var(--t-hover) ease, color var(--t-hover) ease;
+}
+.tile:active {
+  background: var(--btn-active);
+}
+.tileOn {
+  background: var(--btn-active);
+  color: var(--primary);
+}

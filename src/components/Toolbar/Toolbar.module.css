@@ -1,0 +1,37 @@
+.toolbar {
+  position: relative;
+  z-index: 20;
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 0;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--icon);
+  background: var(--btn);
+  transition: background var(--t-hover) ease, color var(--t-hover) ease, transform var(--t-hover) ease;
+}
+.tool:hover {
+  background: var(--btn-hover);
+}
+.tool:active {
+  background: var(--btn-active);
+  transform: scale(0.96);
+}
+.active,
+.active:hover {
+  background: var(--btn-active);
+  color: var(--primary);
+}

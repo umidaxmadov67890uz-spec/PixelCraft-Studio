@@ -1,0 +1,87 @@
+.workspace {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  background: var(--canvas-outer);
+}
+.withRulers {
+  grid-template-columns: var(--ruler) 1fr;
+  grid-template-rows: var(--ruler) 1fr;
+}
+.corner {
+  grid-row: 1;
+  grid-column: 1;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--canvas-outer);
+  --z: 1;
+  --tx: 0px;
+  --ty: 0px;
+  --cw: 1920;
+  --ch: 1080;
+  --page-bg: #ffffff;
+  --grid: 20px;
+}
+.withRulers .stage {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+.page {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--cw) * var(--z) * 1px);
+  height: calc(var(--ch) * var(--z) * 1px);
+  transform: translate(var(--tx), var(--ty));
+  background: var(--page-bg);
+  box-shadow: 0 0 0 1px rgba(16, 24, 40, 0.06), 0 10px 40px rgba(16, 24, 40, 0.12);
+  pointer-events: none;
+  will-change: transform;
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background-image: linear-gradient(to right, rgba(99, 102, 241, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.16) 1px, transparent 1px);
+  background-size: var(--grid) var(--grid);
+}
+.stage[data-grid='true'] .grid {
+  display: block;
+}
+
+.host {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  z-index: 1;
+}
+.host :global(.canvas-container) {
+  position: absolute !important;
+  inset: 0;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--canvas-outer);
+  color: var(--text-2);
+  font-size: 13px;
+}

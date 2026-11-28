@@ -1,0 +1,245 @@
+/* ---------- Popover ---------- */
+.popover {
+  position: fixed;
+  z-index: 1000;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  animation: pop-in var(--t-hover) ease;
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Modal ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(32, 33, 36, 0.38);
+  backdrop-filter: blur(2px);
+  animation: fade-in var(--t-modal) ease;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.modal {
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  animation: modal-in var(--t-modal) ease;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.modalHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 12px 20px;
+  border-bottom: 1px solid var(--divider);
+}
+.modalHead h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.modalBody {
+  padding: 18px 20px;
+  overflow: auto;
+}
+.modalFoot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--divider);
+}
+
+/* ---------- Number input ---------- */
+.num {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color var(--t-hover) ease, box-shadow var(--t-hover) ease;
+  min-width: 0;
+}
+.num:hover {
+  border-color: #d5d8df;
+}
+.num:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+.numDisabled {
+  background: var(--bg);
+  opacity: 0.6;
+}
+.numLabel {
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 10px;
+}
+.numInput {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 0;
+}
+.numSuffix {
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+/* ---------- Range ---------- */
+.rangeRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rangeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rangeNum {
+  width: 76px;
+  height: 28px;
+}
+
+/* ---------- Segmented ---------- */
+.seg {
+  display: flex;
+  padding: 2px;
+  gap: 2px;
+  background: var(--bg);
+  border-radius: 9px;
+}
+.segBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  min-width: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--icon);
+  transition: background var(--t-hover) ease, color var(--t-hover) ease, box-shadow var(--t-hover) ease;
+}
+.segBtn:hover:not(:disabled) {
+  color: var(--text);
+}
+.segOn {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.segBtn:disabled {
+  color: var(--disabled);
+}
+
+/* ---------- Switch ---------- */
+.switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 22px;
+  background: #d5d8df;
+  transition: background var(--t-hover) ease;
+  flex-shrink: 0;
+}
+.switchOn {
+  background: var(--primary);
+}
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--t-hover) ease;
+}
+.switchOn .knob {
+  transform: translateX(16px);
+}
+
+/* ---------- Section / Field ---------- */
+.section {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--divider);
+}
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.sectionHead h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fieldLabel {
+  font-size: 12px;
+  color: var(--text-2);
+}

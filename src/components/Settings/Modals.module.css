@@ -1,0 +1,73 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.preset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: left;
+  transition: border-color var(--t-hover) ease, background var(--t-hover) ease;
+}
+.preset:hover {
+  background: var(--btn-hover);
+}
+.preset strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.preset span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-2);
+}
+.on {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+.keys {
+  display: flex;
+  flex-direction: column;
+}
+.keyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 13px;
+}
+.keyRow:last-child {
+  border-bottom: 0;
+}
+.keyRow kbd {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
